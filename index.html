@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mama Safi | Welcome</title>
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#1a1a1a;
+      color:#fff;
+      font-family:Arial, sans-serif;
+    }
+    .loader{
+      text-align:center;
+      animation:fade 2s ease-in-out;
+    }
+    @keyframes fade{
+      0%{opacity:0;}
+      50%{opacity:1;}
+      100%{opacity:0;}
+    }
+  </style>
+</head>
+<body>
+  <div class="loader">
+    <h1>Mama Safi Restaurant</h1>
+    <p>Fresh • Clean • Delicious</p>
+  </div>  <script>
+    setTimeout(()=>{
+      window.location.href = "menu.html";
+    },4000);
+  </script></body>
+</html>

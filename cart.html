@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+}
+
+nav {
+    background: #222;
+    color: white;
+    padding: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cart {
+    padding: 20px;
+}
+
+.item {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+input[type="number"], input[type="text"], input[type="email"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.total {
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+.checkout button {
+    padding: 10px;
+    width: 100%;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.maps-btn {
+    background: #28a745;
+    margin-bottom: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <a href="menu.html">⬅ Back to Menu</a>
+</nav>
+
+<div class="cart" id="cart"></div>
+
+<div class="cart">
+    <div class="total" id="total"></div>
+
+    <div class="checkout">
+        <h3>Checkout</h3>
+
+        <!-- FORM SPREE FORM -->
+        <form id="orderForm" action="https://formspree.io/f/abcdwxyz" method="POST">
+
+            <input type="email" name="email" id="email" placeholder="Enter your email" required>
+
+            <input type="text" name="location" id="location"
+                   placeholder="Paste Google Maps location (optional)">
+
+            <button type="button" class="maps-btn" onclick="openMaps()">
+                📍 Pick location on Google Maps
+            </button>
+
+            <!-- Hidden field for cart -->
+            <input type="hidden" name="order_details" id="orderDetails">
+
+            <button type="submit">Submit Order</button>
+        </form>
+    </div>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let cartDiv = document.getElementById("cart");
+let totalDiv = document.getElementById("total");
+let orderDetailsInput = document.getElementById("orderDetails");
+
+function renderCart() {
+    cartDiv.innerHTML = "";
+    let total = 0;
+    let details = "";
+
+    cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+        details += `${item.name} x ${item.quantity} = $${item.price * item.quantity}\n`;
+
+        cartDiv.innerHTML += `
+            <div class="item">
+                <div>
+                    <strong>${item.name}</strong><br>
+                    $${item.price}
+                </div>
+                <input type="number" min="1" value="${item.quantity}"
+                    onchange="updateQty(${index}, this.value)">
+            </div>
+        `;
+    });
+
+    details += `\nTotal: $${total}`;
+    orderDetailsInput.value = details;
+    totalDiv.innerText = "Total: $" + total;
+}
+
+function updateQty(index, qty) {
+    cart[index].quantity = parseInt(qty);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+
+function openMaps() {
+    window.open("https://www.google.com/maps", "_blank");
+}
+
+document.getElementById("orderForm").addEventListener("submit", () => {
+    localStorage.removeItem("cart");
+});
+
+renderCart();
+</script>
+
+</body>
+</html>
